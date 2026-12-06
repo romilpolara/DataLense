@@ -1,0 +1,76 @@
+# ---------------------------------------------------------
+# Environment files and secrets
+# Keep .env.example tracked; ignore every real env file
+# ---------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ---------------------------------------------------------
+# Runtime and user data (must never be committed)
+# Anchored with a leading slash so they do NOT match
+# the source folder backend/app/storage/
+# ---------------------------------------------------------
+/.data/
+/backend/.data/
+/local-data/
+/*.csv
+/*.xls
+/*.xlsx
+
+# ---------------------------------------------------------
+# Python
+# ---------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.coverage
+.coverage.*
+htmlcov/
+/backend/build/
+/backend/dist/
+
+# ---------------------------------------------------------
+# Node and frontend
+# ---------------------------------------------------------
+node_modules/
+/frontend/dist/
+/frontend/coverage/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------------------------------------------------------
+# Test output (Playwright, coverage)
+# ---------------------------------------------------------
+/e2e/test-results/
+/e2e/playwright-report/
+/e2e/blob-report/
+/e2e/.cache/
+coverage/
+
+# ---------------------------------------------------------
+# Logs and temporary files
+# ---------------------------------------------------------
+*.log
+logs/
+*.tmp
+*.swp
+*~
+
+# ---------------------------------------------------------
+# Editor and operating system files
+# ---------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
