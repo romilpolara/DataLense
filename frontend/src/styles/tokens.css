@@ -1,0 +1,91 @@
+/* Design tokens: the single source of colors, type, spacing, radius and motion.
+   Source of truth: DESIGN.md Sections 2 to 4 and 8. Components use these names only. */
+:root {
+  /* Neutrals ("paper and ink") */
+  --color-surface-page: #f7f5f0;
+  --color-surface-raised: #ffffff;
+  --color-surface-sunken: #efebe3;
+  --color-border-subtle: #e0dace;
+  --color-border-strong: #b9b0a0;
+  --color-ink-primary: #1f1d1a;
+  --color-ink-secondary: #55504a;
+  --color-ink-muted: #7a746b;
+
+  /* Accent */
+  --color-accent: #0f5c5a;
+  --color-accent-hover: #0b4745;
+  --color-accent-tint: #dcebea;
+  --color-on-accent: #ffffff;
+
+  /* Status (meaning only; always paired with an icon and text) */
+  --color-success: #2f6b3a;
+  --color-success-tint: #e3f0e4;
+  --color-warning: #8a5a00;
+  --color-warning-tint: #fbefd3;
+  --color-error: #a8321f;
+  --color-error-tint: #f9e0db;
+  --color-info: #2d5a8a;
+  --color-info-tint: #e1ebf5;
+
+  /* Typefaces (font files are self-hosted in a later task; system fallbacks until then) */
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  /* Type scale (size / line height) */
+  --text-display-size: 40px;
+  --text-display-line: 48px;
+  --text-h1-size: 30px;
+  --text-h1-line: 38px;
+  --text-h2-size: 22px;
+  --text-h2-line: 30px;
+  --text-h3-size: 17px;
+  --text-h3-line: 24px;
+  --text-body-size: 15px;
+  --text-body-line: 24px;
+  --text-small-size: 13px;
+  --text-small-line: 20px;
+  --text-mono-size: 13px;
+  --text-mono-line: 20px;
+  --text-score-size: 56px;
+  --text-score-line: 60px;
+
+  /* Spacing (base unit 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Shape and elevation */
+  --radius-control: 6px;
+  --radius-panel: 8px;
+  --shadow-overlay: 0 8px 24px rgba(31, 29, 26, 0.16);
+
+  /* Layout */
+  --layout-max-width: 1120px;
+  --layout-reading-width: 760px;
+  --layout-narrow-width: 560px;
+  --page-padding: 24px;
+
+  /* Focus ring */
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+
+  /* Motion */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 300ms;
+  --motion-ease-in: ease-in;
+  --motion-ease-out: ease-out;
+}
+
+/* Mobile: smaller side padding (DESIGN 4.2) */
+@media (max-width: 639px) {
+  :root {
+    --page-padding: 16px;
+  }
+}
