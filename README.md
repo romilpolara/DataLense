@@ -40,3 +40,70 @@ The build order is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
  
 The detailed structure is defined in ARCHITECTURE.md, Section 6.
  
+ 
+`requirements*.in` list the direct dependencies. The `requirements*.txt` files are the pinned lockfiles: commit them, and use them for later installs (`python -m pip install -r requirements-dev.txt`).
+
+### Frontend
+
+```powershell
+cd frontend
+npm install
+```
+
+`npm install` creates `package-lock.json`. Commit it.
+
+### Local configuration
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Every variable is documented in `.env.example`. The defaults work for local development.
+
+## Run
+
+Start the backend (from `backend/`, virtual environment active):
+
+```powershell
+uvicorn app.main:app --reload
+```
+
+Start the frontend (from `frontend/`):
+
+```powershell
+npm run dev
+```
+
+Open http://localhost:5173. Health check: http://127.0.0.1:8000/api/v1/health
+
+## Checks
+
+Backend (from `backend/`):
+
+```powershell
+ruff check .
+ruff format --check .
+mypy
+pytest
+```
+
+Frontend (from `frontend/`):
+
+```powershell
+npm run lint
+npm run format:check
+npm run typecheck
+npm run test
+npm run build
+```
+
+---
+
+## Repository layout
+
+- `backend/` : Python (FastAPI) backend
+- `frontend/` : React and TypeScript frontend
+- `e2e/` : end-to-end tests
+- `.github/workflows/` : CI pipeline
+
+The detailed structure is defined in ARCHITECTURE.md, Section 6.
