@@ -1,0 +1,3 @@
+# Direct runtime dependencies (ARCHITECTURE 2.2). Only what the current phase needs.
+fastapi>=0.115,<1
+uvicorn>=0.32,<1

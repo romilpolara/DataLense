@@ -1,0 +1,2 @@
+# Keep line endings as LF on every machine so formatters (Prettier, Ruff) agree on Windows.
+* text=auto eol=lf
