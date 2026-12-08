@@ -1,7 +1,9 @@
-
 from pathlib import Path
+
 import pytest
+
 from app.core.config import ConfigError, load_settings, read_env_file
+
 
 def test_defaults_match_api_document() -> None:
     settings = load_settings({})
@@ -30,6 +32,7 @@ def test_defaults_match_api_document() -> None:
     assert settings.trusted_proxy_count == 1
     assert settings.log_level == "info"
 
+
 def test_values_are_read_from_the_environment() -> None:
     settings = load_settings(
         {
@@ -45,6 +48,7 @@ def test_values_are_read_from_the_environment() -> None:
     assert settings.storage_dir == Path("/tmp/datalens")
     assert settings.log_level == "warning"
     assert settings.allowed_origin == "https://example.com"
+
 
 def test_blank_values_use_the_default() -> None:
     settings = load_settings({"MAX_ROWS": "", "STORAGE_DIR": "  ", "ALLOWED_ORIGIN": ""})
@@ -66,7 +70,6 @@ def test_blank_values_use_the_default() -> None:
         ("ALLOWED_ORIGIN", "https://example.com/path"),
     ],
 )
-
 def test_invalid_values_stop_startup(name: str, value: str) -> None:
     with pytest.raises(ConfigError) as error:
         load_settings({name: value})
